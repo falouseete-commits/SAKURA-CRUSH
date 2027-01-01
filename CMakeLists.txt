@@ -20,6 +20,8 @@ juce_add_plugin(SakuraCrush
     COPY_PLUGIN_AFTER_BUILD TRUE
 )
 
+juce_generate_juce_header(SakuraCrush)
+
 target_sources(SakuraCrush PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginProcessor.h
