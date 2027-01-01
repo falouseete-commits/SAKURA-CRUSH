@@ -1,5 +1,6 @@
 
 #include "PluginEditor.h"
+#include <BinaryData.h>
 
 namespace
 {
@@ -10,7 +11,8 @@ namespace
     const juce::Colour lilac (0xffc7a2ff);
 }
 
-SakuraCrushAudioProcessorEditor::SakuraCrushAudioProcessorEditor (SakuraCrushAudioProcessor& p)
+SakuraCrushAudioProcessorEditor::SakuraCrushAudioProcessorEditor (
+    SakuraCrushAudioProcessor& p)
     : AudioProcessorEditor (&p), audioProcessor (p)
 {
     setSize (900, 506);
@@ -20,7 +22,8 @@ SakuraCrushAudioProcessorEditor::SakuraCrushAudioProcessorEditor (SakuraCrushAud
     title.setColour (juce::Label::textColourId, pale);
     addAndMakeVisible (title);
 
-    subtitle.setText ("BITCRUSHER  //  DIGITAL HEARTBREAK", juce::dontSendNotification);
+    subtitle.setText ("BITCRUSHER  //  DIGITAL HEARTBREAK",
+                      juce::dontSendNotification);
     subtitle.setFont (juce::Font (juce::FontOptions (12.0f, juce::Font::bold)));
     subtitle.setColour (juce::Label::textColourId, lilac);
     addAndMakeVisible (subtitle);
@@ -42,9 +45,12 @@ SakuraCrushAudioProcessorEditor::SakuraCrushAudioProcessorEditor (SakuraCrushAud
     output.setTextValueSuffix (" dB");
 
     bits.addItemList (
-        { "1 bit", "2 bit", "3 bit", "4 bit", "5 bit", "6 bit", "7 bit", "8 bit",
-          "9 bit", "10 bit", "11 bit", "12 bit", "13 bit", "14 bit", "15 bit", "16 bit" }, 1);
-    bits.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff321b3c));
+        { "1 bit", "2 bit", "3 bit", "4 bit", "5 bit", "6 bit",
+          "7 bit", "8 bit", "9 bit", "10 bit", "11 bit", "12 bit",
+          "13 bit", "14 bit", "15 bit", "16 bit" }, 1);
+
+    bits.setColour (juce::ComboBox::backgroundColourId,
+                    juce::Colour (0xff321b3c));
     bits.setColour (juce::ComboBox::textColourId, pale);
     bits.setColour (juce::ComboBox::outlineColourId, pink);
     addAndMakeVisible (bits);
@@ -55,8 +61,11 @@ SakuraCrushAudioProcessorEditor::SakuraCrushAudioProcessorEditor (SakuraCrushAud
     addAndMakeVisible (bitsLabel);
 
     preset.addItemList (
-        { "SELECT PRESET...", "DRUM CRUNCH", "VOCAL ANIME", "DIGITAL LEAD", "GLITCH BLOOM", "TOTAL DESTROY" }, 1);
-    preset.setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff321b3c));
+        { "SELECT PRESET...", "DRUM CRUNCH", "VOCAL ANIME",
+          "DIGITAL LEAD", "GLITCH BLOOM", "TOTAL DESTROY" }, 1);
+
+    preset.setColour (juce::ComboBox::backgroundColourId,
+                      juce::Colour (0xff321b3c));
     preset.setColour (juce::ComboBox::textColourId, pale);
     preset.setColour (juce::ComboBox::outlineColourId, lilac);
     addAndMakeVisible (preset);
@@ -68,6 +77,7 @@ SakuraCrushAudioProcessorEditor::SakuraCrushAudioProcessorEditor (SakuraCrushAud
     };
 
     auto& v = audioProcessor.parameters;
+
     rateAttach   = std::make_unique<SliderAttachment> (v, "rate", rate);
     driveAttach  = std::make_unique<SliderAttachment> (v, "drive", drive);
     mixAttach    = std::make_unique<SliderAttachment> (v, "mix", mix);
@@ -75,14 +85,21 @@ SakuraCrushAudioProcessorEditor::SakuraCrushAudioProcessorEditor (SakuraCrushAud
     bitsAttach   = std::make_unique<ComboAttachment> (v, "bits", bits);
 }
 
-void SakuraCrushAudioProcessorEditor::styleSlider (juce::Slider& s, juce::Label& l, const juce::String& name)
+void SakuraCrushAudioProcessorEditor::styleSlider (
+    juce::Slider& s,
+    juce::Label& l,
+    const juce::String& name)
 {
     s.setColour (juce::Slider::rotarySliderFillColourId, pink);
-    s.setColour (juce::Slider::rotarySliderOutlineColourId, juce::Colour (0xff79506f));
+    s.setColour (juce::Slider::rotarySliderOutlineColourId,
+                 juce::Colour (0xff79506f));
     s.setColour (juce::Slider::thumbColourId, pale);
     s.setColour (juce::Slider::textBoxTextColourId, pale);
-    s.setColour (juce::Slider::textBoxBackgroundColourId, juce::Colour (0xff321b3c));
-    s.setColour (juce::Slider::textBoxOutlineColourId, pink.withAlpha (0.65f));
+    s.setColour (juce::Slider::textBoxBackgroundColourId,
+                 juce::Colour (0xff321b3c));
+    s.setColour (juce::Slider::textBoxOutlineColourId,
+                 pink.withAlpha (0.65f));
+
     addAndMakeVisible (s);
 
     l.setText (name, juce::dontSendNotification);
@@ -96,23 +113,30 @@ void SakuraCrushAudioProcessorEditor::paint (juce::Graphics& g)
 {
     g.fillAll (ink);
 
-    // Embedded original artwork, compiled into the VST3 (no external image file needed at runtime).
+    // Embedded anime artwork
     static const auto background = juce::ImageCache::getFromMemory (
-        BinaryData::sakura_bg_png, BinaryData::sakura_bg_pngSize);
+        BinaryData::sakura_bg_png,
+        BinaryData::sakura_bg_pngSize
+    );
 
     if (background.isValid())
+    {
         g.drawImage (background, getLocalBounds().toFloat());
+    }
 
-    // Translucent control bay keeps the real JUCE controls readable over the artwork.
+    // Translucent control panel
     g.setColour (juce::Colour (0xd91b1028));
     g.fillRoundedRectangle (22.0f, 115.0f, 560.0f, 350.0f, 15.0f);
+
     g.setColour (pink.withAlpha (0.75f));
     g.drawRoundedRectangle (22.0f, 115.0f, 560.0f, 350.0f, 15.0f, 1.5f);
 
     g.setColour (pale.withAlpha (0.9f));
     g.setFont (juce::Font (juce::FontOptions (10.0f, juce::Font::bold)));
-    g.drawText ("SAMPLE RATE REDUCTION  //  QUANTIZE  //  DESTROY",
-                40, 474, 520, 16, juce::Justification::left);
+    g.drawText (
+        "SAMPLE RATE REDUCTION  //  QUANTIZE  //  DESTROY",
+        40, 474, 520, 16, juce::Justification::left
+    );
 
     g.setColour (pink);
     g.setFont (juce::Font (juce::FontOptions (11.0f, juce::Font::bold)));
