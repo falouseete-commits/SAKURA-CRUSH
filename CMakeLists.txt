@@ -29,7 +29,7 @@ juce_add_plugin(SakuraCrush
     COPY_PLUGIN_AFTER_BUILD TRUE
 )
 
-# Anime background image
+# Embed the anime background into the plugin
 juce_add_binary_data(SakuraCrushAssets
     NAMESPACE BinaryData
     SOURCES
@@ -51,14 +51,16 @@ target_compile_definitions(SakuraCrush PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
 )
 
-target_link_libraries(SakuraCrush PRIVATE
-    SakuraCrushAssets
-    juce::juce_audio_utils
-    juce::juce_dsp
+target_link_libraries(SakuraCrush
+    PRIVATE
+        SakuraCrushAssets
+        juce::juce_audio_utils
+        juce::juce_dsp
     PUBLIC
-    juce::juce_recommended_config_flags
-    juce::juce_recommended_lto_flags
-    juce::juce_recommended_warning_flags
+        juce::juce_recommended_config_flags
+        juce::juce_recommended_lto_flags
+        juce::juce_recommended_warning_flags
 )
 
 juce_generate_juce_header(SakuraCrush)
+
