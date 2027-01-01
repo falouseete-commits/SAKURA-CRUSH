@@ -1,13 +1,17 @@
 
+
 cmake_minimum_required(VERSION 3.22)
+
 project(SakuraCrush VERSION 1.0.0)
 
 include(FetchContent)
+
 FetchContent_Declare(JUCE
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
     GIT_TAG 8.0.6
     GIT_SHALLOW TRUE
 )
+
 FetchContent_MakeAvailable(JUCE)
 
 juce_add_plugin(SakuraCrush
@@ -23,6 +27,13 @@ juce_add_plugin(SakuraCrush
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS FALSE
     COPY_PLUGIN_AFTER_BUILD TRUE
+)
+
+# Anime background image
+juce_add_binary_data(SakuraCrushAssets
+    NAMESPACE BinaryData
+    SOURCES
+        Assets/sakura_bg.png
 )
 
 target_sources(SakuraCrush PRIVATE
@@ -41,6 +52,7 @@ target_compile_definitions(SakuraCrush PUBLIC
 )
 
 target_link_libraries(SakuraCrush PRIVATE
+    SakuraCrushAssets
     juce::juce_audio_utils
     juce::juce_dsp
     PUBLIC
